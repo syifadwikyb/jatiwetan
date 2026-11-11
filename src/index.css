@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-screen bg-stone-50 font-sans text-stone-900 antialiased;
+    background-image:
+      radial-gradient(48rem 24rem at 85% -6rem, rgba(16, 185, 129, 0.16), transparent 70%),
+      radial-gradient(40rem 20rem at 0% 8rem, rgba(20, 184, 166, 0.09), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  /* 16px mencegah iOS Safari zoom otomatis saat input difokuskan */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

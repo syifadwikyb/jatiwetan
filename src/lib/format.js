@@ -7,7 +7,6 @@ export function todayISO() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1, 2)}-${pad(d.getDate(), 2)}`;
 }
 
-// "2026-11-09" -> Date lokal (hindari bug zona waktu dari new Date("yyyy-mm-dd"))
 export function parseISO(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d);

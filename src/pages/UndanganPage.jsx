@@ -51,7 +51,7 @@ export default function UndanganPage() {
   const [kalimat, setKalimat] = useState(kalimatAwal);
   const [layout, setLayout] = useState('full');
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState(null); // { type: 'ok' | 'err', text }
+  const [notice, setNotice] = useState(null);
   const captureRef = useRef(null);
 
   const today = useMemo(() => new Date(), []);
@@ -98,7 +98,6 @@ export default function UndanganPage() {
       const firstLine = acara.split('\n').find((l) => l.trim()) || '';
       const filename = `Undangan-${slugify(firstLine)}-${pad(nomorInt, C.digitNomor)}.pdf`;
       await exportNodeToPdf(captureRef.current, filename, isHalf ? 'landscape' : 'portrait');
-      // Simpan nomor yang baru dipakai, lalu siapkan nomor berikutnya.
       saveLastNomor(nomorInt);
       setLastNomor(nomorInt);
       setNomor(String(nomorInt + 1));
@@ -124,7 +123,6 @@ export default function UndanganPage() {
   return (
     <>
       <main className="mx-auto w-full max-w-xl space-y-7 px-4 pb-44 pt-8">
-        {/* Header */}
         <header className="animate-fade-up space-y-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/25">
@@ -141,7 +139,6 @@ export default function UndanganPage() {
           </div>
         </header>
 
-        {/* 1. Detail */}
         <Section n="1" title="Detail surat" delay={60}>
           <div className={`${card} space-y-5`}>
             <Field
@@ -233,7 +230,6 @@ export default function UndanganPage() {
           </div>
         </Section>
 
-        {/* 2. Kalimat undangan */}
         <Section n="2" title="Kalimat undangan" delay={120}>
           <div className={`${card} space-y-3`}>
             <Field
@@ -262,12 +258,10 @@ export default function UndanganPage() {
           </div>
         </Section>
 
-        {/* 3. Kertas */}
         <Section n="3" title="Ukuran kertas" delay={165}>
           <LayoutPicker value={layout} onChange={setLayout} />
         </Section>
 
-        {/* 3. Preview */}
         <Section
           n="4"
           title="Pratinjau"
@@ -282,14 +276,12 @@ export default function UndanganPage() {
         </Section>
       </main>
 
-      {/* Salinan ukuran asli di luar layar, dipakai khusus untuk membuat PDF */}
       <div aria-hidden="true" style={{ position: 'absolute', left: -10000, top: 0 }}>
         <div ref={captureRef}>
           <Paper layout={layout} data={data} />
         </div>
       </div>
 
-      {/* Bar aksi */}
       <div className="fixed inset-x-0 bottom-0 z-10">
         <div className="mx-auto max-w-xl px-3">
           <div

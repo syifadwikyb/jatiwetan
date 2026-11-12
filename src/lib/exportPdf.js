@@ -1,5 +1,3 @@
-// html2canvas + jsPDF dimuat saat dibutuhkan saja agar halaman awal tetap ringan.
-// orientation: 'portrait' (210x297 mm) atau 'landscape' (297x210 mm)
 export async function exportNodeToPdf(node, filename, orientation = 'portrait') {
   const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
     import('html2canvas'),

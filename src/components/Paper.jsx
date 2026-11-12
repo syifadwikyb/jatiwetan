@@ -1,11 +1,5 @@
 import InvitationLetter, { PORTRAIT, pageSize } from './InvitationLetter';
 
-/**
- * Satu lembar A4.
- *  layout "full" -> A4 portrait, 1 surat
- *  layout "half" -> A4 landscape, 2 surat berdampingan (masing-masing seukuran A5),
- *                   dipotong di garis putus-putus tengah
- */
 export default function Paper({ layout, data }) {
   const size = pageSize(layout);
 
@@ -18,7 +12,7 @@ export default function Paper({ layout, data }) {
   }
 
   const cellW = size.w / 2;
-  const scale = cellW / PORTRAIT.w; // A4 -> A5 = ±0.707
+  const scale = cellW / PORTRAIT.w;
 
   const cell = (
     <div style={{ width: cellW, height: size.h, overflow: 'hidden', position: 'relative' }}>

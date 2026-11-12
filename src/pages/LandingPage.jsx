@@ -91,7 +91,7 @@ function Row({ item, icon: Icon, delay }) {
 }
 
 export default function LandingPage() {
-    let n = 0; // penghitung untuk animasi bertahap
+    let n = 0;
 
     return (
         <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col px-4 pb-10 pt-12">

@@ -13,14 +13,12 @@ export default function Field({ label, hint, htmlFor, children }) {
   );
 }
 
-// Input dengan ikon di kiri
 export function IconWrap({ icon: Icon, top = false, children }) {
   return (
     <div className="relative">
       <Icon
-        className={`pointer-events-none absolute left-4 h-[18px] w-[18px] text-stone-400 ${
-          top ? 'top-4' : 'top-1/2 -translate-y-1/2'
-        }`}
+        className={`pointer-events-none absolute left-4 h-[18px] w-[18px] text-stone-400 ${top ? 'top-4' : 'top-1/2 -translate-y-1/2'
+          }`}
       />
       {children}
     </div>

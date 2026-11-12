@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Menampilkan konten berukuran tetap (mis. A4 794x1123) agar pas selebar layar.
 export default function ScaledPreview({ width, height, children }) {
   const ref = useRef(null);
   const [scale, setScale] = useState(0.4);

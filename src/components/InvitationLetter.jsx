@@ -67,7 +67,6 @@ export default function InvitationLetter({ data }) {
         overflow: 'hidden',
       }}
     >
-      {/* Kop */}
       <div style={{ textAlign: 'center' }}>
         <div
           style={{
@@ -97,7 +96,6 @@ export default function InvitationLetter({ data }) {
         <div style={{ marginTop: 2, borderTop: '1.5px solid #111' }} />
       </div>
 
-      {/* Nomor, lampiran, tanggal surat */}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22 }}>
         <div>
           <div style={{ display: 'flex' }}>
@@ -116,7 +114,6 @@ export default function InvitationLetter({ data }) {
         </div>
       </div>
 
-      {/* Tujuan */}
       <div style={{ marginTop: 18 }}>
         <div>Kepada Yth,</div>
         <div>
@@ -125,7 +122,6 @@ export default function InvitationLetter({ data }) {
         <div>di Tempat</div>
       </div>
 
-      {/* Isi */}
       <div style={{ marginTop: 18, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPembuka}</div>
 
       <div style={{ ...justify, marginTop: 14 }}>{fill(C.paragraf1)}</div>
@@ -147,7 +143,6 @@ export default function InvitationLetter({ data }) {
 
       <div style={{ marginTop: 14, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPenutup}</div>
 
-      {/* Tanda tangan */}
       <div
         style={{
           marginTop: 'auto',

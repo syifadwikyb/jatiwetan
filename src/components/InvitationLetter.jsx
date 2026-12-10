@@ -56,12 +56,12 @@ export default function InvitationLetter({ data }) {
         width: PORTRAIT.w,
         height: PORTRAIT.h,
         boxSizing: 'border-box',
-        padding: '42px 60px 34px',
+        padding: '48px 60px 44px',
         background: '#fff',
         color: '#111',
         fontFamily: FONT,
-        fontSize: 16,
-        lineHeight: 1.4,
+        fontSize: 18,
+        lineHeight: 1.55,
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
@@ -87,34 +87,14 @@ export default function InvitationLetter({ data }) {
         >
           {kopBaris2}
         </div>
-        <div style={{ fontSize: 16, marginTop: 4, display: 'flex', justifyContent: 'center', gap: 22 }}>
-          <span>Desa {C.desa}</span>
-          <span>Kecamatan {C.kecamatan}</span>
-          <span>Kabupaten {C.kabupaten}</span>
+        <div style={{ fontSize: 16, marginTop: 4 }}>
+          No : {nomorSurat || BLANK}
         </div>
         <div style={{ marginTop: 8, borderTop: '4px solid #111' }} />
         <div style={{ marginTop: 2, borderTop: '1.5px solid #111' }} />
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 22 }}>
-        <div>
-          <div style={{ display: 'flex' }}>
-            <div style={{ width: 82 }}>No</div>
-            <div style={{ width: 18 }}>:</div>
-            <div>{nomorSurat || BLANK}</div>
-          </div>
-          <div style={{ display: 'flex' }}>
-            <div style={{ width: 82 }}>Lampiran</div>
-            <div style={{ width: 18 }}>:</div>
-            <div>-</div>
-          </div>
-        </div>
-        <div style={{ whiteSpace: 'nowrap' }}>
-          {C.kotaSurat}, {formatTanggalPanjang(tanggalSurat)}
-        </div>
-      </div>
-
-      <div style={{ marginTop: 18 }}>
+      <div style={{ marginTop: 22 }}>
         <div>Kepada Yth,</div>
         <div>
           {C.sapaan} RT {C.rt}
@@ -122,14 +102,13 @@ export default function InvitationLetter({ data }) {
         <div>di Tempat</div>
       </div>
 
-      <div style={{ marginTop: 18, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPembuka}</div>
+      <div style={{ marginTop: 20, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPembuka}</div>
 
-      <div style={{ ...justify, marginTop: 14 }}>{fill(C.paragraf1)}</div>
       {kalimat.trim() !== '' && (
         <div style={{ ...justify, marginTop: 14, whiteSpace: 'pre-line' }}>{kalimat.trim()}</div>
       )}
 
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 18, paddingLeft: 40 }}>
         <Row label="Hari / Tanggal">{hariTanggal}</Row>
         <Row label="Jam">{jam.trim() || BLANK}</Row>
         <Row label="Tempat">{tempat.trim() || BLANK}</Row>
@@ -138,10 +117,10 @@ export default function InvitationLetter({ data }) {
         </Row>
       </div>
 
-      <div style={{ textAlign: 'justify', marginTop: 12 }}>{fill(C.imbauan)}</div>
-      <div style={{ textAlign: 'justify', marginTop: 14 }}>{fill(C.penutup)}</div>
+      <div style={{ textAlign: 'justify', marginTop: 18 }}>{fill(C.imbauan)}</div>
+      <div style={{ textAlign: 'justify', marginTop: 16 }}>{fill(C.penutup)}</div>
 
-      <div style={{ marginTop: 14, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPenutup}</div>
+      <div style={{ marginTop: 18, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPenutup}</div>
 
       <div
         style={{

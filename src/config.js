@@ -6,8 +6,8 @@ export const RT_CONFIG = {
   kecamatan: 'Jati',
   kabupaten: 'Kudus',
   kotaSurat: 'Kudus',
-  ketuaRT: 'Nama Ketua RT',
-  sekretaris: 'Nama Sekretaris',
+  ketuaRT: 'Nur Khois',
+  sekretaris: 'Kuswanto',
   jamAwal: `Ba'da Maghrib s/d selesai`,
   tempatAwal: '',
   sapaan: 'Bpk-bpk. Warga',
@@ -16,7 +16,7 @@ export const RT_CONFIG = {
   paragraf1:
     'Alhamdulillah puji syukur kami panjatkan kehadirat Allah SWT, atas rahmat dan nikmat yang telah dilimpahkan kepada kita semua. Shalawat dan salam semoga tercurah kepada Nabi Besar Muhammad SAW serta keluarga dan sahabatnya yang telah berjuang di jalan Allah SWT sampai kepada kita semua sebagai umatnya.',
   paragraf2:
-    'Dalam rangka meningkatkan tali silaturahim dan tali persaudaraan antar warga serta pentingnya informasi tentang perkembangan lingkungan, kami selaku pengurus RT {rt} mengundang bapak-bapak untuk hadir pada :',
+    'Mengharap dengan hormat atas kehadiran Bapak/Saudara pada:',
   imbauan:
     'Mengingat pentingnya acara tersebut, kami selaku pengurus RT {rt} sangat mengharapkan kehadiran bapak-bapak tepat pada waktunya.',
   penutup:

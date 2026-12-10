@@ -19,7 +19,6 @@ import {
   MailIcon,
   PinIcon,
   Spinner,
-  TextIcon,
 } from '../components/Icons';
 
 function Section({ n, title, aside, delay = 0, children }) {
@@ -47,8 +46,7 @@ export default function UndanganPage() {
   const [tanggal, setTanggal] = useState('');
   const [jam, setJam] = useState(C.jamAwal);
   const [tempat, setTempat] = useState(C.tempatAwal);
-  const kalimatAwal = C.paragraf2.replaceAll('{rt}', C.rt);
-  const [kalimat, setKalimat] = useState(kalimatAwal);
+  const kalimat = C.paragraf2.replaceAll('{rt}', C.rt);
   const [layout, setLayout] = useState('full');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
@@ -230,43 +228,15 @@ export default function UndanganPage() {
           </div>
         </Section>
 
-        <Section n="2" title="Kalimat undangan" delay={120}>
-          <div className={`${card} space-y-3`}>
-            <Field
-              label="Kalimat sebelum rincian acara"
-              htmlFor="kalimat"
-            >
-              <IconWrap icon={TextIcon} top>
-                <textarea
-                  id="kalimat"
-                  rows={5}
-                  value={kalimat}
-                  onChange={(e) => setKalimat(e.target.value)}
-                  className={`${inputClass} resize-none pl-11 leading-relaxed`}
-                />
-              </IconWrap>
-            </Field>
-            {kalimat !== kalimatAwal && (
-              <button
-                type="button"
-                onClick={() => setKalimat(kalimatAwal)}
-                className="text-xs font-semibold text-emerald-700 hover:underline"
-              >
-                Kembalikan ke teks bawaan
-              </button>
-            )}
-          </div>
-        </Section>
-
-        <Section n="3" title="Ukuran kertas" delay={165}>
+        <Section n="2" title="Ukuran kertas" delay={120}>
           <LayoutPicker value={layout} onChange={setLayout} />
         </Section>
 
         <Section
-          n="4"
+          n="3"
           title="Pratinjau"
           aside={isHalf ? 'A4 landscape · 2 surat' : 'A4 portrait · 1 surat'}
-          delay={210}
+          delay={165}
         >
           <div className="rounded-3xl bg-gradient-to-b from-stone-200/80 to-stone-100 p-3 sm:p-5">
             <ScaledPreview width={size.w} height={size.h}>

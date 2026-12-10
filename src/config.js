@@ -10,9 +10,9 @@ export const RT_CONFIG = {
   sekretaris: 'Kuswanto',
   jamAwal: `Ba'da Maghrib s/d selesai`,
   tempatAwal: '',
-  sapaan: 'Bpk-bpk. Warga',
-  salamPembuka: 'Assalamualaikum Wr.Wb.',
-  salamPenutup: 'Wassalamualaikum Wr.Wb.',
+  sapaan: 'Bapak-Ibu-Saudara .....',
+  salamPembuka: 'Assalamualaikum Warahmatullahi Wabarakaatuh',
+  salamPenutup: 'Wassalamualaikum Warahmatullahi Wabarakaatuh',
   paragraf1:
     'Alhamdulillah puji syukur kami panjatkan kehadirat Allah SWT, atas rahmat dan nikmat yang telah dilimpahkan kepada kita semua. Shalawat dan salam semoga tercurah kepada Nabi Besar Muhammad SAW serta keluarga dan sahabatnya yang telah berjuang di jalan Allah SWT sampai kepada kita semua sebagai umatnya.',
   paragraf2:

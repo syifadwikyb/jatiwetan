@@ -97,7 +97,7 @@ export default function InvitationLetter({ data }) {
       <div style={{ marginTop: 22 }}>
         <div>Kepada Yth,</div>
         <div>
-          {C.sapaan} RT {C.rt}
+          {C.sapaan}
         </div>
         <div>di Tempat</div>
       </div>
@@ -132,7 +132,7 @@ export default function InvitationLetter({ data }) {
         }}
       >
         <div style={{ minWidth: 190 }}>
-          <div>Ketua RT {C.rt}</div>
+          <div>Ketua RT {C.rt}/{C.rw}</div>
           <div style={{ height: 84 }} />
           <div style={{ fontWeight: 700, textDecoration: 'underline' }}>( {C.ketuaRT} )</div>
         </div>

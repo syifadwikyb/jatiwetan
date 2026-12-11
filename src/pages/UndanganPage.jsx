@@ -1,12 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { RT_CONFIG as C } from '../config';
+import { MUSHOLA_CONFIG as M } from '../mushollaConfig';
 import { buildNomorSurat, pad, parseISO, slugify } from '../lib/format';
 import { getLastNomor, saveLastNomor } from '../lib/storage';
-import { exportNodeToPdf } from '../lib/exportPdf';
-import Paper from '../components/Paper';
-import { pageSize } from '../components/InvitationLetter';
+import { buatWord } from '../lib/buatWord';
+import PreviewWord from '../components/PreviewWord';
+import { LAYOUTS } from '../lib/susunLembar';
 import ScaledPreview from '../components/ScaledPreview';
-import LayoutPicker from '../components/LayoutPicker';
 import Field, { IconWrap, inputClass } from '../components/Field';
 import {
   AlertIcon,
@@ -36,35 +36,71 @@ function Section({ n, title, aside, delay = 0, children }) {
   );
 }
 
+const JENIS = { desa: 'Pemerintahan Desa', musholla: 'Musholla' };
+
+// Nomor surat musholla dihitung terpisah dari nomor surat desa
+const KEY_MUSHOLLA = 'nomor-terakhir-musholla';
+const bacaNomor = (jenis) => {
+  if (jenis === 'desa') return getLastNomor();
+  try {
+    return Number(localStorage.getItem(KEY_MUSHOLLA)) || 0;
+  } catch {
+    return 0;
+  }
+};
+const simpanNomor = (jenis, no) => {
+  if (jenis === 'desa') return saveLastNomor(no);
+  try {
+    localStorage.setItem(KEY_MUSHOLLA, String(no));
+  } catch {
+    // penyimpanan browser tidak tersedia
+  }
+};
+
 const card =
   'rounded-3xl border border-stone-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_8px_24px_-12px_rgba(28,25,23,0.10)]';
 
 export default function UndanganPage() {
+  const [jenis, setJenis] = useState('desa');
+  const isMusholla = jenis === 'musholla';
   const [lastNomor, setLastNomor] = useState(() => getLastNomor());
   const [nomor, setNomor] = useState(() => String(getLastNomor() + 1));
   const [acara, setAcara] = useState('');
   const [tanggal, setTanggal] = useState('');
   const [jam, setJam] = useState(C.jamAwal);
   const [tempat, setTempat] = useState(C.tempatAwal);
-  const kalimat = C.paragraf2.replaceAll('{rt}', C.rt);
+  const kalimat = isMusholla ? M.kalimat : C.paragraf2.replaceAll('{rt}', C.rt);
   const [layout, setLayout] = useState('full');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(null);
-  const captureRef = useRef(null);
 
   const today = useMemo(() => new Date(), []);
   const nomorInt = parseInt(nomor, 10);
   const nomorValid = Number.isFinite(nomorInt) && nomorInt > 0;
 
-  const nomorSurat = nomorValid
-    ? buildNomorSurat(C.formatNomor, {
-      no: nomorInt,
-      digits: C.digitNomor,
-      rt: C.rt,
-      rw: C.rw,
-      date: today,
-    })
-    : '';
+  let nomorSurat = '';
+  if (nomorValid) {
+    nomorSurat = isMusholla
+      ? M.nomorSurat(nomorInt, today)
+      : buildNomorSurat(C.formatNomor, {
+        no: nomorInt,
+        digits: C.digitNomor,
+        rt: C.rt,
+        rw: C.rw,
+        date: today,
+      });
+  }
+
+  const gantiJenis = (id) => {
+    if (id === jenis) return;
+    const terakhir = bacaNomor(id);
+    setJenis(id);
+    setLastNomor(terakhir);
+    setNomor(String(terakhir + 1));
+    setJam(id === 'musholla' ? M.jamAwal : C.jamAwal);
+    setTempat(id === 'musholla' ? M.tempatAwal : C.tempatAwal);
+    setNotice(null);
+  };
 
   const data = {
     nomorSurat,
@@ -76,8 +112,6 @@ export default function UndanganPage() {
     kalimat,
   };
 
-  const size = pageSize(layout);
-  const isHalf = layout === 'half';
   const hasAcara = acara.trim() !== '';
   const hasJam = jam.trim() !== '';
   const hasTempat = tempat.trim() !== '';
@@ -94,15 +128,15 @@ export default function UndanganPage() {
     setNotice(null);
     try {
       const firstLine = acara.split('\n').find((l) => l.trim()) || '';
-      const filename = `Undangan-${slugify(firstLine)}-${pad(nomorInt, C.digitNomor)}.pdf`;
-      await exportNodeToPdf(captureRef.current, filename, isHalf ? 'landscape' : 'portrait');
-      saveLastNomor(nomorInt);
+      const filename = `Undangan-${slugify(firstLine)}-${pad(nomorInt, C.digitNomor)}.docx`;
+      await buatWord(data, filename, layout, jenis);
+      simpanNomor(jenis, nomorInt);
       setLastNomor(nomorInt);
       setNomor(String(nomorInt + 1));
-      setNotice({ type: 'ok', text: `PDF diunduh · nomor berikutnya ${pad(nomorInt + 1, C.digitNomor)}` });
+      setNotice({ type: 'ok', text: `Word diunduh · nomor berikutnya ${pad(nomorInt + 1, C.digitNomor)}` });
     } catch (err) {
       console.error(err);
-      setNotice({ type: 'err', text: 'Gagal membuat PDF. Coba lagi.' });
+      setNotice({ type: 'err', text: 'Gagal membuat file Word. Coba lagi.' });
     } finally {
       setBusy(false);
     }
@@ -127,7 +161,7 @@ export default function UndanganPage() {
               <MailIcon className="h-5 w-5" />
             </span>
             <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-              RT {C.rt} · RW {C.rw}
+              {isMusholla ? 'Musholla' : `RT ${C.rt} · RW ${C.rw}`}
             </span>
           </div>
           <div className="space-y-1.5">
@@ -136,6 +170,23 @@ export default function UndanganPage() {
             </h1>
           </div>
         </header>
+
+        <div className="grid grid-cols-2 gap-2">
+          {Object.entries(JENIS).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => gantiJenis(id)}
+              aria-pressed={jenis === id}
+              className={`rounded-2xl border py-3.5 text-sm font-bold transition ${jenis === id
+                ? 'border-emerald-600 bg-emerald-600 text-white'
+                : 'border-stone-200 bg-white text-stone-500'
+                }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
 
         <Section n="1" title="Detail surat" delay={60}>
           <div className={`${card} space-y-5`}>
@@ -229,28 +280,32 @@ export default function UndanganPage() {
         </Section>
 
         <Section n="2" title="Ukuran kertas" delay={120}>
-          <LayoutPicker value={layout} onChange={setLayout} />
+          <div className="grid grid-cols-3 gap-2">
+            {Object.entries(LAYOUTS).map(([id, item]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setLayout(id)}
+                aria-pressed={layout === id}
+                className={`rounded-2xl border py-3 text-sm font-bold transition ${layout === id
+                  ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                  : 'border-stone-200 bg-white text-stone-500'
+                  }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </Section>
 
-        <Section
-          n="3"
-          title="Pratinjau"
-          aside={isHalf ? 'A4 landscape · 2 surat' : 'A4 portrait · 1 surat'}
-          delay={165}
-        >
+        <Section n="3" title="Pratinjau" aside={LAYOUTS[layout].kertas} delay={165}>
           <div className="rounded-3xl bg-gradient-to-b from-stone-200/80 to-stone-100 p-3 sm:p-5">
-            <ScaledPreview width={size.w} height={size.h}>
-              <Paper layout={layout} data={data} />
+            <ScaledPreview width={LAYOUTS[layout].w} height={LAYOUTS[layout].h}>
+              <PreviewWord data={data} layout={layout} jenis={jenis} />
             </ScaledPreview>
           </div>
         </Section>
       </main>
-
-      <div aria-hidden="true" style={{ position: 'absolute', left: -10000, top: 0 }}>
-        <div ref={captureRef}>
-          <Paper layout={layout} data={data} />
-        </div>
-      </div>
 
       <div className="fixed inset-x-0 bottom-0 z-10">
         <div className="mx-auto max-w-xl px-3">
@@ -288,11 +343,11 @@ export default function UndanganPage() {
             >
               {busy ? (
                 <>
-                  <Spinner className="h-5 w-5" /> Membuat PDF…
+                  <Spinner className="h-5 w-5" /> Membuat Word…
                 </>
               ) : (
                 <>
-                  <DownloadIcon className="h-5 w-5" /> Unduh PDF
+                  <DownloadIcon className="h-5 w-5" /> Unduh Word
                 </>
               )}
             </button>

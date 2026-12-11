@@ -9,8 +9,12 @@
     "preview": "vite preview --host"
   },
   "dependencies": {
+    "docx-preview": "^0.4.1",
+    "docxtemplater": "^3.71.2",
+    "file-saver": "^2.0.5",
     "html2canvas": "^1.4.1",
     "jspdf": "^2.5.2",
+    "pizzip": "^3.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

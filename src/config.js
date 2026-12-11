@@ -1,5 +1,5 @@
 export const RT_CONFIG = {
-  perumahan: 'DESA JATI WETAN',
+  perumahan: 'PEMERINTAHAN DESA JATI WETAN',
   rt: '07',
   rw: '02',
   desa: 'Jati Wetan',

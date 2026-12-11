@@ -8,8 +8,9 @@ export const PORTRAIT = { w: 794, h: 1123 };
 export const LANDSCAPE = { w: 1123, h: 794 };
 export const pageSize = (layout) => (layout === 'half' ? LANDSCAPE : PORTRAIT);
 
-// Times New Roman 12 pt (= 16 px pada 96 dpi)
+// Times New Roman 12 pt (= 16 px pada 96 dpi), dipakai untuk seluruh teks surat
 const FONT = '"Times New Roman", Times, "Liberation Serif", serif';
+const FONT_SIZE = 16;
 const fill = (text) => text.replaceAll('{rt}', C.rt);
 
 function Row({ label, children }) {
@@ -60,7 +61,7 @@ export default function InvitationLetter({ data }) {
         background: '#fff',
         color: '#111',
         fontFamily: FONT,
-        fontSize: 18,
+        fontSize: FONT_SIZE,
         lineHeight: 1.55,
         display: 'flex',
         flexDirection: 'column',
@@ -68,26 +69,13 @@ export default function InvitationLetter({ data }) {
       }}
     >
       <div style={{ textAlign: 'center' }}>
-        <div
-          style={{
-            fontWeight: 700,
-            fontSize: 28,
-            letterSpacing: 1,
-            lineHeight: 1.15,
-          }}
-        >
+        <div style={{ fontWeight: 700, letterSpacing: 1, lineHeight: 1.3 }}>
           {C.perumahan}
         </div>
-        <div
-          style={{
-            fontWeight: 700,
-            fontSize: 30,
-            lineHeight: 1.2,
-          }}
-        >
+        <div style={{ fontWeight: 700, lineHeight: 1.3 }}>
           {kopBaris2}
         </div>
-        <div style={{ fontSize: 16, marginTop: 4 }}>
+        <div style={{ marginTop: 4 }}>
           No : {nomorSurat || BLANK}
         </div>
         <div style={{ marginTop: 8, borderTop: '4px solid #111' }} />
@@ -122,9 +110,10 @@ export default function InvitationLetter({ data }) {
 
       <div style={{ marginTop: 18, fontStyle: 'italic', fontWeight: 600 }}>{C.salamPenutup}</div>
 
+      {/* Tanda tangan langsung mengikuti isi surat, tidak didorong ke dasar halaman */}
       <div
         style={{
-          marginTop: 'auto',
+          marginTop: 32,
           display: 'flex',
           justifyContent: 'space-between',
           textAlign: 'center',
@@ -133,18 +122,18 @@ export default function InvitationLetter({ data }) {
       >
         <div style={{ minWidth: 190 }}>
           <div>Ketua RT {C.rt}/{C.rw}</div>
-          <div style={{ height: 84 }} />
+          <div style={{ height: 72 }} />
           <div style={{ fontWeight: 700, textDecoration: 'underline' }}>( {C.ketuaRT} )</div>
         </div>
         <div style={{ minWidth: 190 }}>
           <div>Sekretaris</div>
-          <div style={{ height: 84 }} />
+          <div style={{ height: 72 }} />
           <div style={{ fontWeight: 700, textDecoration: 'underline' }}>( {C.sekretaris} )</div>
         </div>
       </div>
 
       {C.catatan && (
-        <div style={{ marginTop: 16, fontStyle: 'italic', fontSize: 14 }}>{C.catatan}</div>
+        <div style={{ marginTop: 24, fontStyle: 'italic' }}>{C.catatan}</div>
       )}
     </div>
   );

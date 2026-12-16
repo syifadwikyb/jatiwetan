@@ -185,8 +185,8 @@ export default function NotaPage() {
         <div
           role="alert"
           className={`rounded-2xl border px-4 py-3 text-base font-semibold ${notice.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-red-200 bg-red-50 text-red-800'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            : 'border-red-200 bg-red-50 text-red-800'
             }`}
         >
           {notice.text}
@@ -262,7 +262,7 @@ export default function NotaPage() {
                 <input
                   type="text"
                   aria-label={`Nama barang ${idx + 1}`}
-                  placeholder="Beras 5 kg"
+                  placeholder="CCTV RT"
                   value={item.nama}
                   onChange={(e) => updateItem(item.id, 'nama', e.target.value)}
                   className="min-h-[48px] w-full min-w-0 rounded-xl border border-stone-300 px-2.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"

@@ -184,11 +184,10 @@ export default function NotaPage() {
       {notice && (
         <div
           role="alert"
-          className={`rounded-2xl border px-4 py-3 text-base font-semibold ${
-            notice.type === 'ok'
+          className={`rounded-2xl border px-4 py-3 text-base font-semibold ${notice.type === 'ok'
               ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
               : 'border-red-200 bg-red-50 text-red-800'
-          }`}
+            }`}
         >
           {notice.text}
         </div>
@@ -247,97 +246,70 @@ export default function NotaPage() {
       </section>
 
       <section className="space-y-3">
-        {parsedItems.map((item, idx) => (
-          <div
-            key={item.id}
-            className="space-y-3 rounded-3xl border border-stone-200 bg-white p-5 shadow-sm"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-base font-bold text-stone-800">Barang {idx + 1}</span>
-              {parsedItems.length > 1 && (
+        <div className="space-y-2 rounded-3xl border border-stone-200 bg-white p-3 shadow-sm sm:p-5">
+          {/* Judul kolom */}
+          <div className="grid grid-cols-[minmax(0,1fr)_3.5rem_6rem_2rem] gap-1.5 text-sm font-bold text-stone-700 sm:grid-cols-[minmax(0,1fr)_5rem_9rem_3rem] sm:gap-3">
+            <span>Nama barang</span>
+            <span>Jumlah</span>
+            <span>Harga satuan</span>
+            <span />
+          </div>
+
+          {/* Baris barang */}
+          {parsedItems.map((item, idx) => (
+            <div key={item.id} className="border-b border-stone-100 pb-2">
+              <div className="grid grid-cols-[minmax(0,1fr)_3.5rem_6rem_2rem] items-center gap-1.5 sm:grid-cols-[minmax(0,1fr)_5rem_9rem_3rem] sm:gap-3">
+                <input
+                  type="text"
+                  aria-label={`Nama barang ${idx + 1}`}
+                  placeholder="Beras 5 kg"
+                  value={item.nama}
+                  onChange={(e) => updateItem(item.id, 'nama', e.target.value)}
+                  className="min-h-[48px] w-full min-w-0 rounded-xl border border-stone-300 px-2.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label={`Jumlah barang ${idx + 1}`}
+                  value={item.jumlah}
+                  onChange={(e) => updateItem(item.id, 'jumlah', e.target.value.replace(/\D/g, ''))}
+                  className="min-h-[48px] w-full min-w-0 rounded-xl border border-stone-300 px-2 text-center text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label={`Harga satuan barang ${idx + 1}`}
+                  placeholder="65000"
+                  value={item.harga}
+                  onChange={(e) => updateItem(item.id, 'harga', e.target.value.replace(/\D/g, ''))}
+                  className="min-h-[48px] w-full min-w-0 rounded-xl border border-stone-300 px-2.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
+                />
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
+                  disabled={parsedItems.length <= 1}
                   aria-label={`Hapus barang ${idx + 1}`}
-                  className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl text-base font-bold text-red-600 hover:bg-red-50"
+                  className="min-h-[48px] rounded-xl font-bold text-red-600 hover:bg-red-50 disabled:opacity-30"
                 >
                   ✕
                 </button>
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor={`nama-${item.id}`}
-                className="mb-1 block text-base font-semibold text-stone-700"
-              >
-                Nama barang
-              </label>
-              <input
-                id={`nama-${item.id}`}
-                type="text"
-                placeholder="Contoh: Beras 5 kg"
-                value={item.nama}
-                onChange={(e) => updateItem(item.id, 'nama', e.target.value)}
-                className="min-h-[48px] w-full rounded-xl border border-stone-300 px-3.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor={`jumlah-${item.id}`}
-                  className="mb-1 block text-base font-semibold text-stone-700"
-                >
-                  Jumlah
-                </label>
-                <input
-                  id={`jumlah-${item.id}`}
-                  type="text"
-                  inputMode="numeric"
-                  value={item.jumlah}
-                  onChange={(e) =>
-                    updateItem(item.id, 'jumlah', e.target.value.replace(/\D/g, ''))
-                  }
-                  className="min-h-[48px] w-full rounded-xl border border-stone-300 px-3.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
-                />
               </div>
-
-              <div>
-                <label
-                  htmlFor={`harga-${item.id}`}
-                  className="mb-1 block text-base font-semibold text-stone-700"
-                >
-                  Harga satuan (Rp)
-                </label>
-                <input
-                  id={`harga-${item.id}`}
-                  type="text"
-                  inputMode="numeric"
-                  placeholder="65000"
-                  value={item.harga}
-                  onChange={(e) =>
-                    updateItem(item.id, 'harga', e.target.value.replace(/\D/g, ''))
-                  }
-                  className="min-h-[48px] w-full rounded-xl border border-stone-300 px-3.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"
-                />
+              <div className="mt-1 text-right text-sm text-stone-600">
+                Subtotal: <span className="font-bold text-stone-900">{formatRupiah(item.subtotal)}</span>
               </div>
             </div>
+          ))}
 
-            <div className="flex items-center justify-between border-t border-stone-100 pt-2.5 text-base">
-              <span className="font-medium text-stone-600">Subtotal</span>
-              <span className="font-bold text-stone-900">{formatRupiah(item.subtotal)}</span>
-            </div>
+          <div className="flex justify-end pt-1">
+            <button
+              type="button"
+              onClick={addItem}
+              className="min-h-[48px] rounded-2xl border-2 border-emerald-600 px-4 text-base font-bold text-emerald-700 hover:bg-emerald-50"
+            >
+              + Tambah Barang
+            </button>
           </div>
-        ))}
-
-        <button
-          type="button"
-          onClick={addItem}
-          className="flex min-h-[48px] w-full items-center justify-center rounded-2xl border-2 border-emerald-600 bg-white px-4 text-base font-bold text-emerald-700 transition hover:bg-emerald-50"
-        >
-          + Tambah Barang
-        </button>
+        </div>
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-white/95 px-4 py-3 backdrop-blur">

@@ -11,5 +11,8 @@
     "build": "npm --prefix frontend run build",
     "start": "npm --prefix backend start",
     "preview": "npm --prefix frontend run preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.6"
   }
 }

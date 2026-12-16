@@ -280,7 +280,7 @@ export default function UndanganPage() {
         </Section>
 
         <Section n="2" title="Ukuran kertas" delay={120}>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {Object.entries(LAYOUTS).map(([id, item]) => (
               <button
                 key={id}

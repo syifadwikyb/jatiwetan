@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import LandingPage from './pages/LandingPage';
 import UndanganPage from './pages/UndanganPage';
+import NotaPage from './pages/NotaPage';
 
-const getPage = () => (window.location.hash === '#/surat' ? 'surat' : 'landing');
+const getPage = () => {
+  if (window.location.hash === '#/surat') return 'surat';
+  if (window.location.hash === '#/nota') return 'nota';
+  return 'landing';
+};
 
 export default function App() {
   const [page, setPage] = useState(getPage);
@@ -16,7 +21,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  if (page === 'surat') {
+  if (page === 'surat' || page === 'nota') {
     return (
       <>
         <a
@@ -25,7 +30,7 @@ export default function App() {
         >
           ← Beranda
         </a>
-        <UndanganPage />
+        {page === 'surat' ? <UndanganPage /> : <NotaPage />}
       </>
     );
   }

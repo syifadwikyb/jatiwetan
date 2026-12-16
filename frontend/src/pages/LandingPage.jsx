@@ -10,11 +10,11 @@ const SPREADSHEETS = [
 ];
 
 const FORMS = [
-    { title: 'Tambah Barang', desc: 'Catat nota & barang baru', href: '#/nota', internal: true },
+    { title: 'Tambah Barang', desc: 'Catat nota & barang baru', href: '/nota', internal: true },
 ];
 
 const SURAT = [
-    { title: 'Surat Undangan', desc: 'Buat dan unduh surat undangan', href: '#/surat', internal: true },
+    { title: 'Surat Undangan', desc: 'Buat dan unduh surat undangan', href: '/surat', internal: true },
 ];
 
 const SECTIONS = [

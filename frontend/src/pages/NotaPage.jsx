@@ -262,7 +262,7 @@ export default function NotaPage() {
                 <input
                   type="text"
                   aria-label={`Nama barang ${idx + 1}`}
-                  placeholder="CCTV RT"
+                  placeholder="Nama barang"
                   value={item.nama}
                   onChange={(e) => updateItem(item.id, 'nama', e.target.value)}
                   className="min-h-[48px] w-full min-w-0 rounded-xl border border-stone-300 px-2.5 text-base text-stone-900 focus:border-emerald-600 focus:outline-none"

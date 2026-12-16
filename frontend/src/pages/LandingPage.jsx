@@ -2,11 +2,15 @@ import { RT_CONFIG as C } from '../config';
 import { ListIcon, MailIcon, TextIcon } from '../components/Icons';
 
 const SPREADSHEETS = [
-    { title: 'Pencatatan Barang', desc: 'Lihat data selengkapnya', href: '#/surat' },
+    {
+        title: 'Lihat Semua Data',
+        desc: 'Lihat data selengkapnya',
+        href: 'https://docs.google.com/spreadsheets/d/1IeHUHWN2EwpS52F0snzfVCdWN7aVoi2lmN7YYY-un5Y/edit?usp=sharing',
+    },
 ];
 
 const FORMS = [
-    { title: 'Tambah Barang', desc: 'Tambah Data', href: '#/surat' },
+    { title: 'Tambah Barang', desc: 'Catat nota & barang baru', href: '#/nota', internal: true },
 ];
 
 const SURAT = [
@@ -14,8 +18,8 @@ const SURAT = [
 ];
 
 const SECTIONS = [
+    { label: 'Tambah Barang', icon: TextIcon, items: FORMS },
     { label: 'Spreadsheet', icon: ListIcon, items: SPREADSHEETS },
-    { label: 'Google Form', icon: TextIcon, items: FORMS },
     { label: 'Surat', icon: MailIcon, items: SURAT },
 ];
 

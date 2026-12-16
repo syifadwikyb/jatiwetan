@@ -1,17 +1,14 @@
-// Menyusun satu surat (dari template) menjadi 2 atau 4 surat dalam satu lembar.
+// Menyusun satu surat (dari template) menjadi 2 surat dalam satu lembar.
 // Satuan ukuran Word: twip (1440 twip = 1 inci).
 
 export const LAYOUTS = {
     full: { label: '1 surat', kertas: 'A4 portrait', w: 794, h: 1123 },
     half: { label: 'Bagi 2', kertas: 'A4 landscape', w: 1123, h: 794 },
-    quarter: { label: 'Bagi 4', kertas: 'F4 portrait', w: 813, h: 1247 },
 };
 
-// skala: pengecilan huruf. 1 = tetap 12 pt, 0.75 = 9 pt (agar muat di bagi 4)
-// Bagi 4 memakai kertas F4 (215 x 330 mm)
+// skala: pengecilan huruf. 1 = tetap 12 pt
 const GRID = {
     half: { pageW: 16838, pageH: 11906, rows: 1, padX: 567, padY: 340, skala: 1 },
-    quarter: { pageW: 12189, pageH: 18709, rows: 2, padX: 340, padY: 227, skala: 0.75 },
 };
 
 const skalakan = (xml, f) =>

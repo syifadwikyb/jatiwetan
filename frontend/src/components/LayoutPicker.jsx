@@ -52,11 +52,10 @@ export default function LayoutPicker({ value, onChange }) {
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className={`relative flex flex-col items-center gap-3 rounded-2xl border px-3 pb-3.5 pt-5 text-center transition active:scale-[0.98] ${
-              active
-                ? 'border-emerald-500 bg-emerald-50/70 ring-4 ring-emerald-500/15'
-                : 'border-stone-200 bg-white hover:border-stone-300'
-            }`}
+            className={`relative flex flex-col items-center gap-3 rounded-2xl border px-3 pb-3.5 pt-5 text-center transition active:scale-[0.98] ${active
+              ? 'border-emerald-500 bg-emerald-50/70 ring-4 ring-emerald-500/15'
+              : 'border-stone-200 bg-white hover:border-stone-300'
+              }`}
           >
             {active && (
               <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white">

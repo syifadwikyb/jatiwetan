@@ -7,7 +7,9 @@
     "dev": "npm --prefix frontend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
+    "install:all": "npm --prefix frontend install --include=dev && npm --prefix backend install",
     "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
     "preview": "npm --prefix frontend run preview"
   }
 }

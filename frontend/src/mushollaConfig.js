@@ -3,7 +3,7 @@ const ROMAWI = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI
 
 export const MUSHOLA_CONFIG = {
     namaMusholla: 'MUSHOLLA DARUT TAQWA',
-    alamat: 'Jati Wetan Rt 07 Rw 02, Jati, Kudus',
+    alamat: 'JATI WETAN RT 07 RW 02, JATI, KUDUS',
     sapaan: 'Bapak-Ibu-Saudara .....',
     salamPembuka: 'Assalamu’alaikum Warahmatullahi Wabarakaatuh.',
     kalimat: 'Dengan hormat, kami mengharap kehadiran Bapak/Ibu/Saudara pada:',

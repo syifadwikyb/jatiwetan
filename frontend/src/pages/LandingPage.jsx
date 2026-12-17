@@ -10,7 +10,8 @@ const SPREADSHEETS = [
 ];
 
 const FORMS = [
-    { title: 'Tambah Barang', desc: 'Catat nota & barang baru', href: '/nota', internal: true },
+    { title: 'Pemasukan dan Pengeluaran', desc: 'Catat uang masuk & nota barang', href: '/nota', internal: true },
+    { title: 'Riwayat Nota', desc: 'Edit atau hapus data 7 hari terakhir', href: '/riwayat', internal: true },
 ];
 
 const SURAT = [

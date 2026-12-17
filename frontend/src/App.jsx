@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import LandingPage from './pages/LandingPage';
 import UndanganPage from './pages/UndanganPage';
 import NotaPage from './pages/NotaPage';
+import RiwayatPage from './pages/RiwayatPage';
 
 const getPage = () => {
   const path = window.location.pathname;
   if (path === '/surat') return 'surat';
   if (path === '/nota') return 'nota';
+  if (path === '/riwayat') return 'riwayat';
   return 'landing';
 };
 
@@ -40,7 +42,7 @@ export default function App() {
     };
   }, []);
 
-  if (page === 'surat' || page === 'nota') {
+  if (page === 'surat' || page === 'nota' || page === 'riwayat') {
     return (
       <>
         <a
@@ -49,7 +51,7 @@ export default function App() {
         >
           ← Beranda
         </a>
-        {page === 'surat' ? <UndanganPage /> : <NotaPage />}
+        {page === 'surat' ? <UndanganPage /> : page === 'nota' ? <NotaPage /> : <RiwayatPage />}
       </>
     );
   }

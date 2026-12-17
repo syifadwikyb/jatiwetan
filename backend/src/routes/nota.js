@@ -1,7 +1,16 @@
 import { Router } from "express";
 import multer from "multer";
 import { uploadNota } from "../services/cloudinary.js";
-import { buatIdNota, tambahNota } from "../services/sheets.js";
+import {
+    ambilRiwayat,
+    buatIdNota,
+    buatIdPemasukan,
+    hapusById,
+    tambahNota,
+    tambahPemasukan,
+    updateNota,
+    updatePemasukan,
+} from "../services/sheets.js";
 
 const router = Router();
 
@@ -74,9 +83,53 @@ function validasiNota(body) {
     return { tanggal, items: bersih };
 }
 
+function validasiPemasukan(body) {
+    const tanggal = String(body.tanggal || "");
+    const tanggalValid =
+        /^\d{4}-\d{2}-\d{2}$/.test(tanggal) &&
+        new Date(`${tanggal}T00:00:00Z`).toISOString().slice(0, 10) === tanggal;
+    if (!tanggalValid) throw new ValidasiError("Tanggal tidak valid");
+
+    const keterangan = String(body.keterangan ?? "").trim();
+    if (!keterangan) throw new ValidasiError("Keterangan pemasukan belum diisi");
+    if (keterangan.length > 150) throw new ValidasiError("Keterangan terlalu panjang");
+
+    const jumlah = Number(body.jumlah);
+    if (!Number.isInteger(jumlah) || jumlah <= 0) {
+        throw new ValidasiError("Jumlah pemasukan harus bilangan bulat lebih dari 0");
+    }
+    if (jumlah > 1_000_000_000) throw new ValidasiError("Jumlah pemasukan terlalu besar");
+
+    return { tanggal, keterangan, jumlah };
+}
+
+// ---------- GET /api/nota (riwayat 7 hari terakhir) ----------
+router.get("/", async (req, res) => {
+    try {
+        const jenis = req.query.jenis === "pemasukan" ? "pemasukan" : "pengeluaran";
+        const data = await ambilRiwayat(jenis, 7);
+        return res.json({ ok: true, data });
+    } catch (err) {
+        console.error("Gagal mengambil riwayat:", err);
+        return res
+            .status(500)
+            .json({ ok: false, message: "Gagal mengambil riwayat dari server." });
+    }
+});
+
 // ---------- POST /api/nota ----------
 router.post("/", uploadFoto, async (req, res) => {
     try {
+        const jenis = req.body.jenis === "pemasukan" ? "pemasukan" : "pengeluaran";
+
+        if (jenis === "pemasukan") {
+            const { tanggal, keterangan, jumlah } = validasiPemasukan(req.body);
+            const idNota = await buatIdPemasukan(tanggal);
+            const linkNota = req.file ? await uploadNota(req.file.buffer, idNota) : "";
+            await tambahPemasukan({ tanggal, idNota, keterangan, jumlah, linkNota });
+            return res.json({ ok: true, idNota, total: jumlah, linkNota });
+        }
+
         const { tanggal, items } = validasiNota(req.body);
 
         // Total dihitung ulang di server (tidak percaya angka dari browser)
@@ -98,6 +151,55 @@ router.post("/", uploadFoto, async (req, res) => {
         return res
             .status(500)
             .json({ ok: false, message: "Terjadi kesalahan di server. Silakan coba lagi." });
+    }
+});
+
+// ---------- PUT /api/nota/:idNota ----------
+router.put("/:idNota", uploadFoto, async (req, res) => {
+    try {
+        const { idNota } = req.params;
+        const jenis = req.body.jenis === "pemasukan" ? "pemasukan" : "pengeluaran";
+        const linkLama = String(req.body.linkNotaLama || "");
+
+        if (jenis === "pemasukan") {
+            const { tanggal, keterangan, jumlah } = validasiPemasukan(req.body);
+            const linkNota = req.file ? await uploadNota(req.file.buffer, idNota) : linkLama;
+            const ok = await updatePemasukan({ idNota, tanggal, keterangan, jumlah, linkNota });
+            if (!ok) return res.status(404).json({ ok: false, message: "Data tidak ditemukan" });
+            return res.json({ ok: true, idNota, total: jumlah, linkNota });
+        }
+
+        const { tanggal, items } = validasiNota(req.body);
+        const total = items.reduce((sum, it) => sum + it.jumlah * it.harga, 0);
+        const linkNota = req.file ? await uploadNota(req.file.buffer, idNota) : linkLama;
+        const ok = await updateNota({ idNota, tanggal, items, total, linkNota });
+        if (!ok) return res.status(404).json({ ok: false, message: "Nota tidak ditemukan" });
+
+        return res.json({ ok: true, idNota, total, linkNota });
+    } catch (err) {
+        if (err instanceof ValidasiError) {
+            return res.status(400).json({ ok: false, message: err.message });
+        }
+        console.error("Gagal mengubah data:", err);
+        return res
+            .status(500)
+            .json({ ok: false, message: "Terjadi kesalahan di server. Silakan coba lagi." });
+    }
+});
+
+// ---------- DELETE /api/nota/:idNota ----------
+router.delete("/:idNota", async (req, res) => {
+    try {
+        const { idNota } = req.params;
+        const jenis = req.query.jenis === "pemasukan" ? "pemasukan" : "pengeluaran";
+        const ok = await hapusById(jenis, idNota);
+        if (!ok) return res.status(404).json({ ok: false, message: "Data tidak ditemukan" });
+        return res.json({ ok: true, idNota });
+    } catch (err) {
+        console.error("Gagal menghapus data:", err);
+        return res
+            .status(500)
+            .json({ ok: false, message: "Gagal menghapus data di server." });
     }
 });
 
